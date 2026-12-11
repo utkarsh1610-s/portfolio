@@ -216,3 +216,31 @@ footer { border-top-color: var(--glass-rim); }
   body::after { animation: none; }
   .proj::after { transition: none; }
 }
+
+/* ───────── SKILLS: one accent colour per group ───────── */
+.sk-row[data-group="de"]    { --sc: 59,91,196; }
+.sk-row[data-group="test"]  { --sc: 31,140,84; }
+.sk-row[data-group="cloud"] { --sc: 184,110,10; }
+.sk-row[data-group="db"]    { --sc: 14,131,122; }
+.sk-row[data-group="ml"]    { --sc: 112,72,190; }
+.sk-row[data-group="core"]  { --sc: 90,96,110; }
+.sk-row[data-group] .sk-area {
+  border-left: 3px solid rgb(var(--sc));
+  padding-left: 0.9rem;
+  background: linear-gradient(90deg, rgba(var(--sc), 0.10), transparent 85%);
+  border-radius: 0 8px 8px 0;
+  padding-top: 0.35rem; padding-bottom: 0.35rem;
+}
+.sk-row[data-group] .sk-idx  { color: rgb(var(--sc)); font-weight: 600; }
+.sk-row[data-group] .sk-chip {
+  background: rgba(var(--sc), 0.12);
+  border-color: rgba(var(--sc), 0.45);
+  color: rgb(var(--sc));
+  font-weight: 500;
+  transition: border-color 0.2s, color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+.sk-row[data-group] .sk-chip:hover {
+  background: rgba(var(--sc), 0.20);
+  border-color: rgb(var(--sc));
+  box-shadow: 0 0 16px rgba(var(--sc), 0.25);
+}

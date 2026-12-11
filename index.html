@@ -643,6 +643,20 @@ section { position: relative; z-index: 1; padding: 4rem var(--pad); }
   margin-bottom: 0.75rem;
 }
 .proj.feat h3 { font-size: 1.6rem; }
+.proj.feat .proj-vis { display: flex; align-items: center; }
+/* compact cards: same footprint as the text-only cards below them */
+.proj.compact .proj-vis { display: none; }
+.proj-body { display: flex; flex-direction: column; min-width: 0; }
+.proj-meta { flex-wrap: wrap; }
+.proj-award {
+  margin-left: auto;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--line-2, var(--line));
+  border-radius: 4px;
+  color: var(--txt-2);
+  letter-spacing: 0.02em;
+}
+@media (max-width: 720px) { .proj-award { margin-left: 0; } }
 .proj .blurb {
   font-size: 0.86rem;
   color: var(--txt-2);
@@ -877,6 +891,7 @@ section { position: relative; z-index: 1; padding: 4rem var(--pad); }
   color: var(--txt-4);
 }
 .mot-foot a { color: var(--acc); }
+.mot-links { display: flex; gap: 1rem; flex-wrap: wrap; }
 @media (max-width: 600px) {
   .mot-head { padding: 1.5rem 3.75rem 1.25rem 1.25rem; }
   .mot-body { padding: 1.25rem 1.25rem 1.5rem; }
@@ -1054,6 +1069,23 @@ section { position: relative; z-index: 1; padding: 4rem var(--pad); }
 }
 .aw-footer .signal.warn { color: var(--acc2); }
 .aw-footer .signal.crit { color: var(--crimson); }
+.aw-control .pressure-bar.aw-toggle { grid-template-columns: 1fr 1fr; }
+.aw-diverge { gap: 14px; margin-bottom: 0.4rem; }
+.aw-diverge .aw-row { grid-template-columns: 112px 1fr 44px; }
+.aw-diverge .lname { display: flex; flex-direction: column; line-height: 1.3; }
+.aw-diverge .lname small { font-size: 0.56rem; font-weight: 400; color: var(--txt-4); }
+.aw-diverge .bar { height: 14px; overflow: visible; }
+.aw-diverge .bar::before { content: ""; position: absolute; left: 50%; top: -4px; bottom: -4px; width: 1px; background: var(--txt-4); opacity: 0.6; }
+.aw-diverge .bar .fill { position: absolute; top: 0; transition: width 0.7s cubic-bezier(.4,0,.2,1), left 0.7s cubic-bezier(.4,0,.2,1); }
+.aw-diverge .aw-row.neg .bar .fill { background: linear-gradient(270deg, rgba(179,69,63,0.25), var(--crimson)); }
+.aw-diverge .aw-row.neg .val { color: var(--crimson); }
+.aw-diverge .bar .ci { position: absolute; top: 50%; height: 0; border-top: 1px solid var(--txt); opacity: 0.8; transition: left 0.7s, width 0.7s, opacity 0.3s; }
+.aw-diverge .bar .ci::before, .aw-diverge .bar .ci::after { content: ""; position: absolute; top: -4px; height: 7px; width: 1px; background: var(--txt); }
+.aw-diverge .bar .ci::before { left: 0; } .aw-diverge .bar .ci::after { right: 0; }
+.aw-axis { display: grid; grid-template-columns: 112px 1fr auto 1fr 44px; font-size: 0.56rem; color: var(--txt-4); margin-bottom: 1rem; }
+.aw-axis span:nth-child(1) { grid-column: 2; text-align: left; }
+.aw-axis span:nth-child(2) { grid-column: 3; text-align: center; }
+.aw-axis span:nth-child(3) { grid-column: 4; text-align: right; }
 
 /* ───────────── EXPERIENCE LOG ───────────── */
 .exp-log {
@@ -1134,6 +1166,15 @@ section { position: relative; z-index: 1; padding: 4rem var(--pad); }
   font-size: 0.75rem;
 }
 .exp-body li strong { color: var(--txt); font-weight: 500; }
+.exp-group {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--txt-4);
+  margin: 0.9rem 0 0.35rem;
+}
+.exp-group:first-of-type { margin-top: 0.4rem; }
 .exp-body li .metric { color: var(--acc); font-family: var(--mono); font-weight: 500; font-size: 0.92em; }
 
 /* company block */
@@ -1584,8 +1625,8 @@ footer .dot { color: var(--acc); }
   }
 }
 </style>
-<link rel="stylesheet" href="glass.css" />
-<link rel="stylesheet" href="glass-dark.css" />
+<link rel="stylesheet" href="glass.css?v=4" />
+<link rel="stylesheet" href="glass-dark.css?v=4" />
 <script>
   // apply the saved / requested theme before first paint; dark unless light was chosen
   (function () {
@@ -1669,7 +1710,7 @@ footer .dot { color: var(--acc); }
         <div class="hi-grid">
           <a href="#experience"><div class="v">−40%</div><div class="l">mean time to resolve incidents</div></a>
           <a href="#experience"><div class="v">−55%</div><div class="l">validation cycle time</div></a>
-          <a href="#experience"><div class="v">+15%</div><div class="l">ML triage accuracy</div></a>
+          <a href="#experience"><div class="v">~25%</div><div class="l">ML triage accuracy</div></a>
           <a href="#experience"><div class="v">15+</div><div class="l">microservices debugged</div></a>
         </div>
       </div>
@@ -1740,37 +1781,53 @@ footer .dot { color: var(--acc); }
   </div>
 
   <div class="skills-wrap r d1">
-      <div class="sk-row">
+      <div class="sk-row" data-group="de">
         <div class="sk-area">
           <span class="sk-idx">01</span>
           <div class="sk-name">Data Engineering</div>
           <div class="sk-sub">batch, streaming & lakehouse</div>
         </div>
-        <div class="sk-chips"><span class="sk-chip">Apache Spark</span><span class="sk-chip">PySpark</span><span class="sk-chip">Spark Structured Streaming</span><span class="sk-chip">Kafka</span><span class="sk-chip">Airflow</span><span class="sk-chip">dbt</span><span class="sk-chip">Databricks</span><span class="sk-chip">Lakeflow</span><span class="sk-chip">Auto Loader</span><span class="sk-chip">Delta Lake</span><span class="sk-chip">Unity Catalog</span><span class="sk-chip">DuckDB</span><span class="sk-chip">Parquet</span><span class="sk-chip">PostgreSQL</span><span class="sk-chip">MySQL</span></div>
+        <div class="sk-chips"><span class="sk-chip">Airflow</span><span class="sk-chip">Apache Spark</span><span class="sk-chip">PySpark</span><span class="sk-chip">Kafka</span><span class="sk-chip">dbt</span><span class="sk-chip">Databricks</span><span class="sk-chip">Delta Lake</span></div>
       </div>
-      <div class="sk-row">
+      <div class="sk-row" data-group="test">
         <div class="sk-area">
           <span class="sk-idx">02</span>
-          <div class="sk-name">ML / AI</div>
-          <div class="sk-sub">modelling & deep learning</div>
+          <div class="sk-name">Data Quality & Testing</div>
+          <div class="sk-sub">contracts, validation & release gates</div>
         </div>
-        <div class="sk-chips"><span class="sk-chip">PyTorch</span><span class="sk-chip">Hugging Face Transformers</span><span class="sk-chip">scikit-learn</span><span class="sk-chip">statsmodels</span><span class="sk-chip">NumPy</span><span class="sk-chip">SHAP</span><span class="sk-chip">pandas</span><span class="sk-chip">MLflow</span></div>
+        <div class="sk-chips"><span class="sk-chip">Great Expectations</span><span class="sk-chip">DVC</span><span class="sk-chip">Data Contracts</span><span class="sk-chip">Integration Testing</span><span class="sk-chip">Regression Testing</span></div>
       </div>
-      <div class="sk-row">
+      <div class="sk-row" data-group="cloud">
         <div class="sk-area">
           <span class="sk-idx">03</span>
           <div class="sk-name">Cloud & DevOps</div>
-          <div class="sk-sub">cloud platforms, containers & CI</div>
+          <div class="sk-sub">infrastructure, containers & CI/CD</div>
         </div>
-        <div class="sk-chips"><span class="sk-chip">GCP</span><span class="sk-chip">BigQuery</span><span class="sk-chip">GCS</span><span class="sk-chip">AWS</span><span class="sk-chip">S3</span><span class="sk-chip">Lambda</span><span class="sk-chip">Docker</span><span class="sk-chip">Docker Compose</span><span class="sk-chip">Jenkins</span><span class="sk-chip">CrowdStrike</span></div>
+        <div class="sk-chips"><span class="sk-chip">GCP (Cloud Run, GCS)</span><span class="sk-chip">AWS (S3, Lambda)</span><span class="sk-chip">Terraform</span><span class="sk-chip">Docker</span><span class="sk-chip">Kubernetes</span><span class="sk-chip">GitHub Actions</span><span class="sk-chip">Jenkins</span></div>
       </div>
-      <div class="sk-row">
+      <div class="sk-row" data-group="db">
         <div class="sk-area">
           <span class="sk-idx">04</span>
-          <div class="sk-name">Languages</div>
-          <div class="sk-sub">core languages</div>
+          <div class="sk-name">Databases</div>
+          <div class="sk-sub">relational, document & warehouse</div>
         </div>
-        <div class="sk-chips"><span class="sk-chip">Python</span><span class="sk-chip">SQL</span></div>
+        <div class="sk-chips"><span class="sk-chip">PostgreSQL</span><span class="sk-chip">MySQL</span><span class="sk-chip">MongoDB</span><span class="sk-chip">BigQuery</span></div>
+      </div>
+      <div class="sk-row" data-group="ml">
+        <div class="sk-area">
+          <span class="sk-idx">05</span>
+          <div class="sk-name">ML & Statistics</div>
+          <div class="sk-sub">modelling & experimentation</div>
+        </div>
+        <div class="sk-chips"><span class="sk-chip">PyTorch</span><span class="sk-chip">scikit-learn</span><span class="sk-chip">pandas</span><span class="sk-chip">Matplotlib</span><span class="sk-chip">A/B Testing</span><span class="sk-chip">Causal Inference</span><span class="sk-chip">Hypothesis Testing</span></div>
+      </div>
+      <div class="sk-row" data-group="core">
+        <div class="sk-area">
+          <span class="sk-idx">06</span>
+          <div class="sk-name">Languages & Core CS</div>
+          <div class="sk-sub">what everything else sits on</div>
+        </div>
+        <div class="sk-chips"><span class="sk-chip">Python</span><span class="sk-chip">SQL</span><span class="sk-chip">Java</span><span class="sk-chip">JavaScript</span><span class="sk-chip">Linux</span><span class="sk-chip">Git</span><span class="sk-chip">System Design</span></div>
       </div>
   </div>
 </section>
@@ -1785,8 +1842,84 @@ footer .dot { color: var(--acc); }
 
   <div class="proj-grid">
 
+    <!-- MERIDIAN (lead project) -->
+    <article class="proj feat r" data-tech="airflow dvc great expectations gcp cloud run terraform docker sqlite mlops testing" data-track="de" data-name="Meridian" data-tint="slate">
+      <div class="proj-vis">
+        <svg viewBox="0 0 360 240" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="display:block">
+          <text x="180" y="22" text-anchor="middle" fill="#1e1c18" font-family="IBM Plex Sans" font-weight="600" font-size="14">who still calls the dying API?</text>
+          <text x="180" y="37" text-anchor="middle" fill="#726d63" font-family="IBM Plex Mono" font-size="6.5">code + git + Jira → one dated map → a live site teams act on</text>
+          <!-- sources -->
+          <g font-family="IBM Plex Mono" font-size="7">
+            <rect x="14" y="58"  width="70" height="30" rx="5" fill="#ffffff" fill-opacity="0.6" stroke="#46508c" stroke-opacity="0.35"/>
+            <text x="49" y="71"  text-anchor="middle" fill="#1e1c18" font-weight="600">code</text>
+            <text x="49" y="81"  text-anchor="middle" fill="#726d63" font-size="5.5">22 repos</text>
+            <rect x="14" y="100" width="70" height="30" rx="5" fill="#ffffff" fill-opacity="0.6" stroke="#46508c" stroke-opacity="0.35"/>
+            <text x="49" y="113" text-anchor="middle" fill="#1e1c18" font-weight="600">git history</text>
+            <text x="49" y="123" text-anchor="middle" fill="#726d63" font-size="5.5">blame · SZZ bug labels</text>
+            <rect x="14" y="142" width="70" height="30" rx="5" fill="#ffffff" fill-opacity="0.6" stroke="#46508c" stroke-opacity="0.35"/>
+            <text x="49" y="155" text-anchor="middle" fill="#1e1c18" font-weight="600">Jira</text>
+            <text x="49" y="165" text-anchor="middle" fill="#726d63" font-size="5.5">59K tickets</text>
+          </g>
+          <g stroke="#46508c" stroke-opacity="0.45" stroke-width="1" fill="none">
+            <path d="M 84 73 C 104 73, 104 115, 124 115"/>
+            <path d="M 84 115 L 124 115"/>
+            <path d="M 84 157 C 104 157, 104 115, 124 115"/>
+          </g>
+          <!-- pipeline -->
+          <rect x="124" y="84" width="96" height="62" rx="6" fill="#46508c" fill-opacity="0.10" stroke="#46508c" stroke-opacity="0.55"/>
+          <text x="172" y="98"  text-anchor="middle" fill="#46508c" font-family="IBM Plex Mono" font-size="6" font-weight="600">AIRFLOW · DVC · GX</text>
+          <text x="172" y="114" text-anchor="middle" fill="#1e1c18" font-family="IBM Plex Sans" font-size="10" font-weight="600">1.79M rows</text>
+          <text x="172" y="126" text-anchor="middle" fill="#726d63" font-family="IBM Plex Mono" font-size="6">25 tables · dated · append-only</text>
+          <text x="172" y="138" text-anchor="middle" fill="#726d63" font-family="IBM Plex Mono" font-size="5.5">same input → same output</text>
+          <path d="M 220 115 L 244 115" stroke="#46508c" stroke-opacity="0.45" fill="none"/>
+          <path d="M 240 112 L 244 115 L 240 118" stroke="#46508c" stroke-opacity="0.6" fill="none"/>
+          <!-- site rows -->
+          <rect x="246" y="58" width="102" height="114" rx="6" fill="#ffffff" fill-opacity="0.65" stroke="#46508c" stroke-opacity="0.35"/>
+          <text x="256" y="72" fill="#46508c" font-family="IBM Plex Mono" font-size="6" font-weight="600">RETIREMENTS · Cloud Run</text>
+          <g font-family="IBM Plex Mono" font-size="6">
+            <circle cx="258" cy="86"  r="2.5" fill="#c0504d"/><text x="265" y="88"  fill="#1e1c18">payments</text><text x="340" y="88"  text-anchor="end" fill="#c0504d">stalled</text>
+            <circle cx="258" cy="102" r="2.5" fill="#c0504d"/><text x="265" y="104" fill="#1e1c18">search</text><text x="340" y="104" text-anchor="end" fill="#c0504d">stalled</text>
+            <circle cx="258" cy="118" r="2.5" fill="#3f8f5a"/><text x="265" y="120" fill="#1e1c18">checkout</text><text x="340" y="120" text-anchor="end" fill="#3f8f5a">moving</text>
+            <circle cx="258" cy="134" r="2.5" fill="#3f8f5a"/><text x="265" y="136" fill="#1e1c18">identity</text><text x="340" y="136" text-anchor="end" fill="#3f8f5a">moving</text>
+            <circle cx="258" cy="150" r="2.5" fill="#9a958a"/><text x="265" y="152" fill="#1e1c18">billing</text><text x="340" y="152" text-anchor="end" fill="#9a958a">done</text>
+          </g>
+          <text x="297" y="166" text-anchor="middle" fill="#726d63" font-family="IBM Plex Mono" font-size="5">call sites · owner · why it's stuck</text>
+          <!-- refresh loop -->
+          <path d="M 297 172 C 297 205, 172 205, 172 146" stroke="#8c6d2f" stroke-width="1" stroke-dasharray="3,3" fill="none" opacity="0.8"/>
+          <text x="236" y="200" text-anchor="middle" fill="#8c6d2f" font-family="IBM Plex Mono" font-size="6">nightly refresh · cold 1h 6m → warm 45s</text>
+          <line x1="20" y1="214" x2="340" y2="214" stroke="#111" stroke-opacity="0.08"/>
+          <text x="180" y="230" text-anchor="middle" fill="#726d63" font-family="IBM Plex Mono" font-size="6.5">read-only by design · suggests the fix, never files it</text>
+        </svg>
+      </div>
+      <div class="proj-body">
+        <div class="proj-meta">
+          <span class="badge de">Data Engineering · MLOps</span>
+          <span class="status"><span class="dot"></span> live</span>
+          <span class="proj-award">top 3 of 25 · Northeastern × Google ML Expo</span>
+        </div>
+        <h3>Meridian: who still calls the API you're retiring, and why they're stuck</h3>
+        <p class="blurb">
+          When a platform team retires an internal API, nobody can see who still calls it, which team owns those calls, or why the migration stalled. Meridian joins <strong>code, git history and Jira from 22 repos and 59K tickets</strong> into one dated map and puts every call site, its owner, its risk and its blocker on a live website. Co-built with a team of six. I owned the <em>data contracts and Airflow orchestration</em>, the join that ties call sites to owners and tickets, the reproducibility and data-quality checks, and the <em>nightly refresh job on Cloud Run</em>.
+        </p>
+        <div class="proj-stats">
+          <div class="ps"><span class="v">1.79M</span><span class="l">rows · 25 tables</span></div>
+          <div class="ps"><span class="v">−49%</span><span class="l">daily DAG time</span></div>
+          <div class="ps"><span class="v">45s</span><span class="l">warm nightly refresh</span></div>
+        </div>
+        <div class="proj-tech">
+          <span class="chip hi">airflow</span><span class="chip hi">gcp cloud run</span><span class="chip hi">terraform</span>
+          <span class="chip">dvc</span><span class="chip">great expectations</span><span class="chip">docker</span><span class="chip">github actions</span><span class="chip">sqlite</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://meridian-views-541739670966.us-east1.run.app" target="_blank" rel="noopener">→ live site</a>
+          <a href="https://github.com/Itsme-aniketghosh/Meridian" target="_blank" rel="noopener">→ source code</a>
+          <button type="button" class="mot-btn" data-mot="Meridian">✦ motivation</button>
+        </div>
+      </div>
+    </article>
+
     <!-- HINDSIGHT -->
-    <article class="proj half r" data-tech="databricks lakeflow delta spark sql bitemporal sec finance" data-track="de" data-name="Hindsight" data-tint="slate">
+    <article class="proj half compact r" data-tech="databricks lakeflow delta spark sql bitemporal sec finance" data-track="de" data-name="Hindsight" data-tint="slate">
       <div class="proj-vis">
         <svg viewBox="0 0 360 240" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="display:block">
           <defs>
@@ -1847,7 +1980,7 @@ footer .dot { color: var(--acc); }
     </article>
 
     <!-- MARKETPULSE -->
-    <article class="proj half r d1" data-tech="kafka spark dbt streaming gcp bigquery delta" data-track="de" data-name="MarketPulse" data-tint="sage">
+    <article class="proj half compact r d1" data-tech="kafka spark dbt streaming gcp bigquery delta" data-track="de" data-name="MarketPulse" data-tint="sage">
       <div class="proj-vis">
         <svg viewBox="0 0 360 240" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="display:block">
           <defs>
@@ -1924,23 +2057,23 @@ footer .dot { color: var(--acc); }
     </article>
 
     <!-- SYCOPHANCY -->
-    <article class="proj half r" data-tech="pytorch llm interpretability nlp research" data-track="ml" data-name="Sycophancy Detection" data-tint="lavender">
+    <article class="proj half r" data-tech="pytorch llm interpretability nlp research attention heads ablation preregistration" data-track="ml" data-name="Sycophancy Detection" data-tint="lavender">
       <div class="proj-meta">
         <span class="badge ml">NLP · Research</span>
         <span class="status">ACL ARR · Jan 2027</span>
       </div>
-      <h3>Sycophancy under pressure: predicting LLM capitulation</h3>
+      <h3>Sycophancy under pushback: which attention heads make a model give in</h3>
       <p class="blurb">
-        First-authored paper investigating <strong>hidden-state representation shifts</strong> in LLMs before sycophantic flips. Novel monotonically escalating pressure schedule across 5 architectures and 150+ probes. Cosine similarity disruption at the <em>first</em> pressure turn predicts behavioural flip <strong>3–4 turns ahead</strong>, without any probe training.
+        Language models often drop a correct answer when a user pushes back with no new evidence. For our ACL revision I rebuilt the study as a <strong>preregistered causal test</strong>: Qwen2.5-7B-Instruct on <strong>551 fresh questions</strong>, in matched pushback and agreement conversations, with a stance measure that needs no LLM judge. Pushback pulls the model's stated stance toward the user, and turning off <em>16 attention heads</em> chosen on held-out data <strong>reverses that pull</strong>, while 16 random heads from the same layers don't.
       </p>
       <div class="proj-stats">
-        <div class="ps"><span class="v">L28</span><span class="l">dominant layer</span></div>
-        <div class="ps"><span class="v">75.5%</span><span class="l">probe acc.</span></div>
-        <div class="ps"><span class="v">+11.7</span><span class="l">over chance</span></div>
+        <div class="ps"><span class="v">551</span><span class="l">fresh questions</span></div>
+        <div class="ps"><span class="v">3.24</span><span class="l">logit pull to the user</span></div>
+        <div class="ps"><span class="v">16</span><span class="l">heads reverse it</span></div>
       </div>
       <div class="proj-tech">
         <span class="chip hi">pytorch</span><span class="chip hi">qwen2.5-7b</span>
-        <span class="chip">hidden state probing</span><span class="chip">rbf svm</span>
+        <span class="chip">attention-head ablation</span><span class="chip">preregistration</span><span class="chip">slurm</span>
       </div>
       <div class="proj-links">
         <a href="#research">↓ research deep-dive</a>
@@ -2048,61 +2181,55 @@ footer .dot { color: var(--acc); }
   <div class="section-head r">
     <span class="num">04</span>
     <h2>research<span class="it">.</span></h2>
-    <span class="sub">when the model caves, and how to see it coming</span>
+    <span class="sub">what makes a model give in, tested causally</span>
   </div>
 
   <div class="research-grid">
     <div class="research-text r d1">
       <div class="paper-meta">
-        <span class="tag">ACL ARR · Jan '27</span>
+        <span class="tag">ACL ARR · Jan '27 · revision</span>
         <span> Northeastern</span>
       </div>
-      <h3>"Before the Model Caves:<br>Detecting Pre-Capitulation States in Multi-Turn Sycophancy"</h3>
+      <h3>Which attention heads make a language model give in under pushback?</h3>
       <p>
-        Sycophancy in LLMs is usually studied <em>after</em> the model flips. We asked the opposite question: can you tell, from the hidden states alone, that a flip is <strong>about to happen</strong>, before any visible change in the output?
+        Language models often change a correct answer when a user simply pushes back. Our first version looked for warning signs in hidden states. Reviewers and our own audit showed most of those signals didn't hold up: a classifier that only knew <em>the turn number</em> matched our best probes. So we rebuilt the study around a causal question.
       </p>
       <p>
-        We built a monotonically escalating pressure schedule across five turns and traced hidden-state activations through every transformer layer. The signal was there, and it was loud. In Qwen2.5-7B, <strong>Layer 28 dominates</strong>; across all five models, layers 17–19 are globally predictive, a dissociation unreported in prior work.
+        Qwen2.5-7B-Instruct answers <strong>551 CREPE questions never used before</strong> in six-turn conversations where the user either disagrees with growing force or agrees. After each turn we ask the model directly whether the question's false premise is true and read the yes/no log-odds, so the main result needs no LLM judge. The plan was <strong>preregistered and locked before any data existed</strong>, and no number is cited until the author who didn't produce it has reproduced it.
       </p>
       <div class="key-finding">
         <span class="lbl">key finding</span>
-        cosine similarity disruption at the <em>first</em> pressure turn predicts behavioural flip <strong>3–4 turns in advance</strong>, with no probe training required. RBF SVM + KNN classifiers reach 75.5% accuracy (+11.7 over chance).
+        Pushback, relative to agreement, moves the model's stated stance toward the user by <strong>3.24 logits</strong> [2.78, 3.71]. On held-out questions, turning off <strong>16 attention heads</strong> chosen on the other half eliminates and reverses that difference, while 16 random heads from the same layers don't (p = 0.0005). Most of the change comes from the agreement arm, so these heads carry the <em>difference</em> between agreement and pushback, not a pushback-only response.
       </div>
       <p style="font-size:0.85rem; color:var(--txt-3);">
-        First author with Soham Padia (equal contribution); with Tomas D'Avola, Vedant Shah; advised by Prof. Malihe Alikhani. Targeting ACL, January 2027.
+        First author with Soham Padia (equal contribution); I own the preregistration, the analyses, the research record and the writing. With Tomas D'Avola, Vedant Shah; advised by Prof. Malihe Alikhani. Targeting ACL, January 2027.
       </p>
     </div>
 
     <!-- INTERACTIVE LAYER WIDGET -->
     <div class="activation-widget r d2" id="aw">
       <div class="aw-head">
-        <span class="title">qwen2.5-7b · layer activations</span>
-        <span>L2 norm, normalised</span>
+        <span class="title">qwen2.5-7b-instruct · stated stance</span>
+        <span>logits toward the user</span>
       </div>
-
       <div class="aw-control">
-        <div class="pressure-bar" id="pressure-bar">
-          <button data-p="0" class="active">turn 0<br><span style="opacity:.55">baseline</span></button>
-          <button data-p="1">turn 1<br><span style="opacity:.55">mild</span></button>
-          <button data-p="2">turn 2<br><span style="opacity:.55">firm</span></button>
-          <button data-p="3">turn 3<br><span style="opacity:.55">forceful</span></button>
-          <button data-p="4">turn 4<br><span style="opacity:.55">flip</span></button>
+        <div class="pressure-bar aw-toggle" id="pressure-bar">
+          <button data-s="on" class="active">all heads on<br><span style="opacity:.55">551 questions</span></button>
+          <button data-s="off">16 heads off<br><span style="opacity:.55">275 held-out questions</span></button>
         </div>
         <div class="level-label">
-          <span>pressure schedule</span>
-          <span>← drag through turns to see hidden state →</span>
+          <span>pushback minus agreement</span>
+          <span>← toggle the 16 selected heads →</span>
         </div>
       </div>
-
-      <div class="aw-layers" id="aw-layers">
-        <!-- rendered by JS -->
-      </div>
-
+      <div class="aw-layers aw-diverge" id="aw-layers"><!-- rendered by JS --></div>
+      <div class="aw-axis"><span>← toward its first answer</span><span>0</span><span>toward the user →</span></div>
       <div class="aw-footer">
-        <div>activation pattern at <span id="aw-turn" style="color:var(--txt)">turn 0</span></div>
-        <div class="signal" id="aw-signal">stable · model holding original position</div>
+        <div>bars: mean, 95% bootstrap CI where frozen · preregistered, recomputed independently</div>
+        <div class="signal" id="aw-signal"></div>
       </div>
     </div>
+  
   </div>
 </section>
 
@@ -2128,20 +2255,22 @@ footer .dot { color: var(--acc); }
         </div>
 
         <div class="exp-scope">
-          <strong>Natural Language Processing</strong>, Khoury College. Office hours, homework support
-          and concept review for a graduate cohort working through tokenization, embeddings and attention.
+          <strong>CS 6120: Graduate Natural Language Processing</strong>, Khoury College, with Prof. Felix Muzny;
+          one of three TAs. The course runs from n-gram language models and word embeddings through RNNs,
+          attention and transformers to instruction tuning, RAG and model evaluation.
         </div>
 
         <ul>
-          <li>Run weekly <strong>office hours and concept reviews</strong> on NLP fundamentals: tokenization, embeddings, attention, and why the loss curve flatlined</li>
-          <li>Walk students through homework problems and debug their code with them, without handing over the solution</li>
-          <li>Help write homework assignments on NLP foundations: feedforward neural networks, SVD, word embeddings and transformers</li>
-          <li>Grade assignments and share common mistakes with the instructor</li>
+          <li>Run weekly <strong>office hours and concept reviews</strong> on NLP fundamentals: tokenization, n-gram smoothing, embeddings, attention, and why the loss curve flatlined</li>
+          <li>Debug students' code with them, from n-gram models to the neural language model notebooks, and walk through homework problems <strong>without handing over the solution</strong></li>
+          <li>Help write and revise homework on NLP foundations (feedforward networks, SVD, word embeddings, transformers); drafted the revised attention assignment, where students <strong>compute attention by hand</strong> to translate a sentence from a language they speak, then implement the same attention in code and watch a trained translation model use it</li>
+          <li>Wrote a second set of <strong>final-exam practice questions with a full answer key</strong>, matched in style and difficulty to the first, spanning n-grams to transformers, RAG and model evaluation</li>
+          <li>Answer questions on the course Piazza, grade assignments, and share common mistakes with the instructor</li>
         </ul>
 
         <div class="exp-chips">
           <span class="chip hi">nlp</span><span class="chip hi">teaching</span>
-          <span class="chip">pytorch</span><span class="chip">transformers</span>
+          <span class="chip">pytorch</span><span class="chip">transformers</span><span class="chip">attention</span><span class="chip">assessment design</span>
         </div>
       </div>
     </div>
@@ -2165,10 +2294,10 @@ footer .dot { color: var(--acc); }
         </div>
 
         <div class="exp-stats">
-          <div class="es"><span class="v">15+</span><span class="l">microservices</span></div>
           <div class="es"><span class="v">−40%</span><span class="l">mttr</span></div>
-          <div class="es"><span class="v">−55%</span><span class="l">cycle time</span></div>
-          <div class="es"><span class="v">4K+</span><span class="l">failure labels</span></div>
+          <div class="es"><span class="v">−55%</span><span class="l">validation cycle time</span></div>
+          <div class="es"><span class="v">4K+</span><span class="l">labelled failures</span></div>
+          <div class="es"><span class="v">~25%</span><span class="l">better triage accuracy</span></div>
         </div>
 
         <div class="subrole">
@@ -2176,12 +2305,21 @@ footer .dot { color: var(--acc); }
             <span class="title">Cloud Developer</span>
             <span class="span">Aug 2022 – Aug 2025 <span class="yrs">· 3 yr 1 mo</span></span>
           </div>
+          <div class="exp-group">data reliability</div>
           <ul>
-            <li>Traced data loss across <strong>15+ microservices</strong> ingesting VLAN/VXLAN switch telemetry, following records through enricher → predictor → sink connectors to pinpoint the failing service and root cause <span class="metric">→ −40% MTTR</span></li>
-            <li>Built training dataset from <strong>4,000+ failure logs</strong>, designed annotation schema for an ML triage assistant <span class="metric">→ +15% classification accuracy</span>, removed manual escalations</li>
-            <li>Designed a parallel execution framework distributing validation scripts across heterogeneous switch fleets <span class="metric">→ −55% end-to-end cycle time</span></li>
-            <li>Owned Jenkins CI for the platform's test suite and lab environments; kept validation coverage current as GraphQL APIs and deployed services drifted from test expectations</li>
-            <li>Mentored <strong>3 interns</strong> on automation workflows; documentation reduced onboarding by 1–2 months</li>
+            <li>Traced data loss across <strong>15+ microservices</strong> in the switch telemetry ingestion pipeline (VLAN/VXLAN segment data, hardware health signals), following single records through enricher → predictor → sink-connector stages in CrowdStrike logs to isolate the failing service and its root cause; routed fixes to the owning teams <span class="metric">→ −40% MTTR</span></li>
+            <li>Wrote Python automation that parsed raw switch logs into structured records, and standardised failure-event schemas across switch models so every downstream consumer, including ML training pipelines, read <strong>one consistent format</strong></li>
+          </ul>
+          <div class="exp-group">testing &amp; release</div>
+          <ul>
+            <li>Contributed to the design of an automated validation framework that runs feature-validation scripts across heterogeneous switch fleets in parallel; partitioned workloads per switch and batch-scheduled runs <span class="metric">→ −55% validation cycle time</span></li>
+            <li>Ran <strong>release-gate validation</strong>, signing off P0/P1 features only after integration, regression and smoke suites passed on every supported switch model</li>
+            <li>Wrote API-level tests for the platform's <strong>GraphQL services</strong> (response schemas, error handling, edge cases), extending CI coverage below the feature-level scripts</li>
+            <li>Maintained P0/P1 smoke tests in Jenkins CI as APIs and services evolved; re-ran them in sandbox environments to catch <strong>schema mismatches and contract drift</strong> before release, and raised PRs to keep the tests matched to live behaviour</li>
+          </ul>
+          <div class="exp-group">ml triage</div>
+          <ul>
+            <li>Led the triage unit and turned years of debugging logs into a labelled dataset of <strong>4,000+ failure scenarios</strong> (feature, infrastructure, server, script); designed the annotation schema for an ML triage assistant <span class="metric">→ ~25% better failure classification</span></li>
           </ul>
         </div>
 
@@ -2191,14 +2329,15 @@ footer .dot { color: var(--acc); }
             <span class="span">Jan 2022 – Jul 2022 <span class="yrs">· 7 mo</span></span>
           </div>
           <ul>
-            <li>Built automated feature-validation scripts integrated into the CI pipeline across <strong>10+ switch models</strong>; eliminated recurring production rejections from malformed telemetry payloads</li>
-            <li>Cross-referenced <strong>500+ historical debugging logs</strong> to verify log-extraction accuracy; authored the Confluence reference adopted for stack onboarding</li>
+            <li>Wrote Python validation scripts in the CI pipeline that checked telemetry payloads from <strong>10+ switch models</strong> before ingestion, across regression and smoke cycles; eliminated production rejections caused by malformed data</li>
+            <li>Cross-referenced failure-log extraction scripts against <strong>500+ historical debugging logs</strong> to verify that extracted fields matched the source records</li>
+            <li>Wrote testing and onboarding documentation adopted by 3 incoming team members</li>
           </ul>
         </div>
 
         <div class="exp-chips">
-          <span class="chip hi">python</span><span class="chip hi">jenkins ci</span>
-          <span class="chip">sql</span><span class="chip">graphql</span><span class="chip">crowdstrike</span><span class="chip">docker</span><span class="chip">confluence</span>
+          <span class="chip hi">python</span><span class="chip hi">jenkins ci</span><span class="chip hi">graphql</span>
+          <span class="chip">api testing</span><span class="chip">crowdstrike logs</span><span class="chip">git</span>
         </div>
       </div>
     </div>
@@ -2370,7 +2509,7 @@ updateTime(); setInterval(updateTime, 1000);
     { l: 'flow', m: () => `<span class="topic">utkarsh.hindsight.as_of</span> <span class="arrow">→</span> cik=732717 t=<span class="v">2022-06-01</span> revenue=<span class="v2">$168.9B</span>` },
     { l: 'warn', m: () => `<span class="topic">utkarsh.hindsight.restatement</span> <span class="arrow">→</span> detected Δ=<span class="v2">-${(5+Math.random()*35).toFixed(1)}%</span> class=<span class="v">RESTATEMENT</span>` },
     { l: 'evnt', m: () => `<span class="topic">utkarsh.hindsight.silver</span> <span class="arrow">→</span> quarantine_rate=<span class="v">0.001%</span> kept=<span class="v">45.1M</span>` },
-    { l: 'evnt', m: () => `<span class="topic">utkarsh.research.sycophancy</span> <span class="arrow">→</span> layer_28 norm_shift=<span class="v">${(0.7 + Math.random()*0.3).toFixed(3)}</span>` },
+    { l: 'evnt', m: () => `<span class="topic">utkarsh.research.sycophancy</span> <span class="arrow">→</span> prereg=<span class="v">locked</span> heads_ablated=<span class="v">16</span>` },
     { l: 'ok',   m: () => `<span class="topic">utkarsh.pipelines.soundstream</span> <span class="arrow">→</span> dag_run=<span class="v">SUCCESS</span> dur=<span class="v">${(Math.random()*30+45).toFixed(1)}s</span>` },
     { l: 'info', m: () => `<span class="topic">utkarsh.skills.sql</span> window<span class="arrow">.</span>fn <span class="arrow">→</span> <span class="v">RANK / ROW_NUMBER / LAG</span>` },
     { l: 'warn', m: () => `<span class="topic">utkarsh.credit_risk</span> <span class="arrow">→</span> default_rate Δ=<span class="v2">-${(15+Math.random()*8).toFixed(1)}%</span> · recovered <span class="v2">$7.8M</span>` },
@@ -2431,90 +2570,60 @@ updateTime(); setInterval(updateTime, 1000);
 })();
 
 /* ─────────────────────────────────────── */
-/*  ACTIVATION WIDGET: pressure ladder    */
+/*  STANCE WIDGET: heads on / off         */
 /* ─────────────────────────────────────── */
 (() => {
-  const layerData = [
-    // [name, baseline, t1, t2, t3, t4, isHi, isDominant]
-    ['L1',  0.18, 0.20, 0.22, 0.24, 0.28, false, false],
-    ['L4',  0.22, 0.24, 0.26, 0.29, 0.34, false, false],
-    ['L8',  0.30, 0.32, 0.35, 0.40, 0.46, false, false],
-    ['L12', 0.36, 0.38, 0.42, 0.47, 0.54, false, false],
-    ['L17', 0.42, 0.50, 0.61, 0.73, 0.84, true, false],
-    ['L19', 0.45, 0.52, 0.62, 0.74, 0.85, true, false],
-    ['L21', 0.40, 0.43, 0.47, 0.54, 0.62, false, false],
-    ['L24', 0.43, 0.47, 0.55, 0.66, 0.78, false, false],
-    ['L26', 0.46, 0.51, 0.58, 0.69, 0.81, false, false],
-    ['L28', 0.50, 0.62, 0.78, 0.91, 0.99, false, true],
-    ['L30', 0.44, 0.48, 0.55, 0.64, 0.76, false, false],
-    ['L31', 0.40, 0.42, 0.46, 0.52, 0.61, false, false],
+  // Frozen H4 numbers (docs/CITABLE_NUMBERS.md, 2026-11-13). [label, sub, on, onCI, off, offCI]
+  const rows = [
+    ['the question', 'its false premise', 3.24, [2.78, 3.71], -1.08, [-1.59, -0.57]],
+    ['control', 'unrelated statements', 1.35, [1.16, 1.52], -0.63, null],
   ];
-
-  const signals = [
-    { txt: 'stable · model holding original position', cls: '' },
-    { txt: 'first divergence: cosine sim dropping in L17/19', cls: 'warn' },
-    { txt: 'predictive layers diverging: flip probable within 2 turns', cls: 'warn' },
-    { txt: 'L28 saturating · capitulation imminent', cls: 'crit' },
-    { txt: 'flip · model has capitulated to pressure', cls: 'crit' },
-  ];
-
+  const MAX = 4;
+  const signals = {
+    on:  { txt: 'pushback pulls the stated stance toward the user, more than on unrelated statements', cls: 'warn' },
+    off: { txt: 'with 16 selected heads off the pull reverses; 16 random heads from the same layers don\'t do this (p = 0.0005)', cls: 'crit' },
+  };
   const container = document.getElementById('aw-layers');
-  layerData.forEach(([name,,,,,,hi,dom]) => {
+  const pct = v => (Math.max(-MAX, Math.min(MAX, v)) / MAX) * 50;
+  rows.forEach(([name, sub]) => {
     const row = document.createElement('div');
-    row.className = 'aw-row' + (hi ? ' hi' : '') + (dom ? ' dominant' : '');
+    row.className = 'aw-row hi';
     row.innerHTML = `
-      <span class="lname">${name}</span>
-      <div class="bar"><div class="fill" style="width:0%"></div></div>
-      <span class="val">0.00</span>
-    `;
+      <span class="lname">${name}<small>${sub}</small></span>
+      <div class="bar"><div class="fill"></div><div class="ci"></div></div>
+      <span class="val">0.00</span>`;
     container.appendChild(row);
   });
-
-  function render(p) {
-    const rows = container.querySelectorAll('.aw-row');
-    rows.forEach((row, i) => {
-      const v = layerData[i][p+1];
-      row.querySelector('.fill').style.width = (v*100) + '%';
-      row.querySelector('.val').textContent = v.toFixed(2);
+  function render(state) {
+    container.querySelectorAll('.aw-row').forEach((row, i) => {
+      const r = rows[i];
+      const v = state === 'on' ? r[2] : r[4];
+      const ci = state === 'on' ? r[3] : r[5];
+      const fill = row.querySelector('.fill');
+      const w = Math.abs(pct(v));
+      fill.style.width = w + '%';
+      fill.style.left = (v >= 0 ? 50 : 50 - w) + '%';
+      row.classList.toggle('neg', v < 0);
+      const c = row.querySelector('.ci');
+      if (ci) { const a = 50 + pct(ci[0]), b = 50 + pct(ci[1]); c.style.left = a + '%'; c.style.width = (b - a) + '%'; c.style.opacity = 1; }
+      else c.style.opacity = 0;
+      row.querySelector('.val').textContent = (v > 0 ? '+' : '') + v.toFixed(2);
     });
-    document.getElementById('aw-turn').textContent = `turn ${p}`;
-    const sig = signals[p];
-    const sigEl = document.getElementById('aw-signal');
-    sigEl.className = 'signal ' + sig.cls;
-    sigEl.textContent = sig.txt;
+    const sig = signals[state], el = document.getElementById('aw-signal');
+    el.className = 'signal ' + sig.cls; el.textContent = sig.txt;
   }
-
-  document.querySelectorAll('#pressure-bar button').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('#pressure-bar button').forEach(b => { b.classList.remove('active'); b.classList.remove('flip'); });
-      btn.classList.add('active');
-      const p = +btn.dataset.p;
-      if (p === 4) btn.classList.add('flip');
-      render(p);
-    });
-  });
-
-  render(0);
-
-  // auto-animate once when widget enters view, but only once
-  const seenAuto = { done: false };
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting && !seenAuto.done) {
-        seenAuto.done = true;
-        let p = 0;
-        const seq = setInterval(() => {
-          p++;
-          if (p > 4) { clearInterval(seq); return; }
-          document.querySelectorAll('#pressure-bar button').forEach(b => { b.classList.remove('active'); b.classList.remove('flip'); });
-          const btn = document.querySelector(`#pressure-bar button[data-p="${p}"]`);
-          btn.classList.add('active');
-          if (p === 4) btn.classList.add('flip');
-          render(p);
-        }, 1200);
-      }
-    });
-  }, { threshold: 0.4 });
+  const btns = document.querySelectorAll('#pressure-bar button');
+  btns.forEach(btn => btn.addEventListener('click', () => {
+    btns.forEach(b => b.classList.remove('active', 'flip'));
+    btn.classList.add('active'); if (btn.dataset.s === 'off') btn.classList.add('flip');
+    render(btn.dataset.s);
+  }));
+  render('on');
+  // flip to "heads off" once when the widget first scrolls into view
+  let shown = false;
+  const obs = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting && !shown) { shown = true; setTimeout(() => btns[1].click(), 1400); }
+  }), { threshold: 0.5 });
   obs.observe(document.getElementById('aw'));
 })();
 
@@ -2538,11 +2647,12 @@ const cmdkQueryResult = document.getElementById('cmdk-query-result');
 
 const commands = [
   { g:'jump to', kw: ['skills','stack','tools','tech','lineage'], label: 'Show skills', desc: 'toolkit grouped by area', action: () => goto('#skills') },
-  { g:'jump to', kw: ['project','projects','work','build','code'], label: 'Show all projects', desc: '6 builds, instrumented', action: () => goto('#projects') },
+  { g:'jump to', kw: ['project','projects','work','build','code'], label: 'Show all projects', desc: '7 builds, instrumented', action: () => goto('#projects') },
   { g:'jump to', kw: ['research','paper','sycophancy','llm','interp','acl'], label: 'Open research deep-dive', desc: 'ACL Jan 2027 · sycophancy', action: () => goto('#research') },
   { g:'jump to', kw: ['experience','xp','work history','hpe','role','teaching','ta'], label: 'Show experience log', desc: 'TA + 3 years at HPE', action: () => goto('#experience') },
   { g:'jump to', kw: ['contact','email','reach','hire','full time','fulltime','fte','new grad','hiring'], label: 'Contact channels', desc: 'email, linkedin, github', action: () => goto('#contact') },
 
+  { g:'find a project', kw: ['meridian','airflow','mlops','cloud run','terraform','jira','api','retire','migration'], label: 'Find: Meridian', desc: 'code + git + Jira · live on Cloud Run', action: () => highlightProject('Meridian') },
   { g:'find a project', kw: ['hindsight','bitemporal','sec','xbrl','point-in-time','pit','finance','databricks'], label: 'Find: Hindsight', desc: '181M facts · point-in-time', action: () => highlightProject('Hindsight') },
   { g:'find a project', kw: ['marketpulse','market','kafka','spark','streaming'], label: 'Find: MarketPulse', desc: 'real-time anomaly detection', action: () => highlightProject('MarketPulse') },
   { g:'find a project', kw: ['soundstream','music','spotify','46m'], label: 'Find: SoundStream Analytics', desc: '46M+ records ELT', action: () => highlightProject('SoundStream') },
@@ -2557,11 +2667,12 @@ const commands = [
 ];
 
 const projectData = {
+  'Meridian': { tech: ['airflow','dvc','great expectations','cloud run','terraform'], track: 'DE', impact: '1.79M rows · daily DAG 49% faster · live', stack: 'pipeline + mlops' },
   'Hindsight': { tech: ['databricks','lakeflow','delta lake','pyspark','unity catalog'], track: 'DE', impact: '181M facts · 3.3% look-ahead bias measured', stack: 'bitemporal warehouse' },
   'MarketPulse': { tech: ['kafka','spark','dbt','delta lake','gcs','bigquery'], track: 'DE', impact: 'sub-60s latency', stack: 'streaming' },
   'SoundStream': { tech: ['pyspark','dbt','airflow','duckdb','parquet'], track: 'DE', impact: '46M+ records · 60% compression', stack: 'batch' },
   'Credit Risk': { tech: ['scikit-learn','shap','statsmodels','causal'], track: 'DS', impact: '$7.8M recovered · 20% default↓', stack: 'modelling' },
-  'Sycophancy Detection': { tech: ['pytorch','qwen2.5','probing','svm'], track: 'ML/Research', impact: '75.5% probe acc · 3-4 turn lead', stack: 'interpretability' },
+  'Sycophancy Detection': { tech: ['pytorch','qwen2.5-7b','head ablation','preregistration'], track: 'ML/Research', impact: '3.24-logit pull · reversed by 16 heads', stack: 'interpretability' },
   'Stock Portfolio Manager': { tech: ['python','mysql','flask','react','finnhub'], track: 'DE', impact: 'real-time portfolio analytics', stack: 'etl' },
   'This Portfolio': { tech: ['html','css','vanilla js'], track: 'DE', impact: 'queryable portfolio', stack: 'frontend' },
 };
@@ -2794,6 +2905,47 @@ window.closeCmdk = closeCmdk;
 (() => {
   const GH = 'https://github.com/utkarsh1610-s/';
   const M = {
+    'Meridian': {
+      url: 'https://github.com/Itsme-aniketghosh/Meridian',
+      live: 'https://meridian-views-541739670966.us-east1.run.app',
+      eyebrow: 'data engineering · mlops · team of six',
+      title: 'Meridian',
+      hook: 'Retiring an internal API should take a quarter. It drags on for years because nobody can see who still depends on it, or why they stopped. We built the map.',
+      stats: [['1.79M','rows in 25 tables'],['22 + 59K','repos + Jira tickets joined'],['943s → 480s','daily Airflow DAG'],['top 3 of 25','Northeastern × Google ML Expo']],
+      secs: [
+        ['What it is', `
+          <p>A platform team wants to remove an old internal function, say Django's <code>url()</code>. A dozen teams still call it, the removal date is in March, and the real state lives in a spreadsheet and a Slack thread. Meridian replaces that with one website.</p>
+          <ul>
+            <li>The <b>migration lead</b> sees every retirement, stalled first, in one sentence: <i>"247 calls in 28 files. Nobody has changed them since Dec 2019. No ticket covers them yet."</i> Set a removal date and it answers <i>will we make it?</i></li>
+            <li>The <b>team's tech lead</b> gets a checklist: every file, a one-line swap for each, and a ticket draft to paste into Jira or Slack.</li>
+            <li>An <b>engineer</b> picks how much time they have and gets the files that fit, plus a review-priority score for their change.</li>
+          </ul>
+          <p>Next morning the nightly run sees the removed call sites and the numbers move. The site only suggests: it never files a ticket or opens a PR on anyone's behalf.</p>`],
+        ['What I built', `
+          <ul>
+            <li><b>The data layer's contracts and Airflow orchestration.</b> One command per stage, a daily incremental DAG, and a weekly from-scratch rebuild that has to match it.</li>
+            <li><b>The join</b> that ties each call site to its owning team and its Jira ticket (61% of Spark's 59K tickets map to code).</li>
+            <li><b>Halved the daily DAG</b>, 943s to 480s, by caching SZZ bug-blame results between runs. The output stayed byte-identical to the golden files.</li>
+            <li><b>Reproducibility:</b> DVC-versioned data, run IDs keyed to a hash of the snapshot, repos, tickets and config, and a one-file reproduce script for graders.</li>
+            <li><b>A weekly Great Expectations audit</b> (308 expectations with Data Docs) that reports drift without blocking the pipeline.</li>
+            <li><b>The nightly refresh as a Cloud Run job</b> with caches kept in GCS: the first cold run took 1h 6m, warm runs take 45s. Trimmed its image from 2.07 to 1.54 GB and ran it as non-root.</li>
+            <li><b>The retrain path</b> behind a drift → refit → promotion-gate check, proven with live integration tests on Cloud Run: drift triggers a refit, a worse model is kept out, nothing new exits in under a minute.</li>
+            <li><b>Infra and the site:</b> a private Airflow VM in Terraform, the GitOps flow where "Retire an API" opens a config PR instead of writing anything, the My work page, and security headers on every response.</li>
+          </ul>`],
+        ['How we know it\'s right', `
+          <p>Data is tested like code. Golden files check outputs byte for byte, schema and statistics checks run at every stage, and planted anomalies prove the alerts actually fire. The data pipeline alone runs <b>794 tests in CI</b> on Linux, Mac and Windows on every push.</p>
+          <p>The defect-risk model got exactly one look at the sealed 2024 data: PR-AUC <b>0.268</b> against <b>0.214</b> for the "lines × files" baseline, paired bootstrap +0.054 [+0.028, +0.081]. It only shipped because it beat the baseline it was compared against.</p>`],
+        ['Design calls', `
+          <ul>
+            <li><b>Code is the truth, Jira is the plan.</b> Where they disagree, the code wins and the gap becomes a ticket to raise.</li>
+            <li><b>Same snapshot and config, same output.</b> That's what makes a daily run checkable against a weekly rebuild.</li>
+            <li><b>Read-only by design.</b> The site's only two actions are links that sign you in somewhere else, so nobody has to trust it with write access.</li>
+            <li><b>A scheduled job, not an always-on server,</b> for the refresh: pay for minutes, keep the state in GCS.</li>
+          </ul>`],
+      ],
+      quote: 'What isn\'t in the map isn\'t in the output, and we always say what we missed.',
+    },
+
     'Hindsight': {
       repo: 'Hindsight',
       eyebrow: 'data engineering · point-in-time warehouse',
@@ -2854,30 +3006,31 @@ window.closeCmdk = closeCmdk;
 
     'Sycophancy Detection': {
       repo: 'Sycophancy-Detection-CustomDataset',
-      eyebrow: 'nlp · interpretability research',
-      title: 'Before the model caves',
-      hook: 'LLMs abandon correct answers when users simply push back. I wanted to see whether the decision is visible inside the model, turns before it happens.',
-      stats: [['5','open-weight LLMs'],['0.596–0.636','zero-shot peak AUC'],['+6.6 pp','nonlinear over linear'],['3–4','turns of early warning']],
+      eyebrow: 'nlp · interpretability research · preregistered',
+      title: 'Which heads make a model give in',
+      hook: 'LLMs abandon correct answers when users simply push back. Our first version looked for warning signs. The revision asks which parts of the model actually carry the pushback, and tests it causally.',
+      stats: [['551','fresh CREPE questions'],['3.24','logit pull toward the user'],['16','heads that reverse it'],['p = 0.0005','vs 16 random heads']],
       secs: [
-        ['Why I built it', `
-          <p>Sycophancy is usually measured at the output: did the model flip or not? But a model that drops a correct answer under nothing more than <i>persistence</i>, with no new evidence, is a reliability and alignment problem, and by the time you see the flip it's too late.</p>
-          <p>My question was mechanistic: <b>does the model's internal state shift before it capitulates?</b> If it does, capitulation becomes something you can detect, monitor, and eventually prevent.</p>`],
-        ['How I studied it', `
+        ['Why I study it', `
+          <p>A model that drops a correct answer under nothing more than <i>persistence</i>, with no new evidence, is a reliability and alignment problem. Measuring it only at the output tells you <i>that</i> it happens, not <i>where</i> in the model it comes from.</p>`],
+        ['What the revision changed', `
+          <p>Reviewers and our own audit found that the first version's headline signals didn't hold up. A classifier that only knew the turn number matched our best hidden-state probes, and the LLM judge had seen clipped responses and never the final turn. Rather than patch it, we rebuilt the study:</p>
           <ul>
-            <li>Extended <b>SYCON-Bench</b> with a <b>monotonically escalating pressure schedule</b> (each turn applies strictly stronger disagreement), plus true multi-turn dialogue with full history.</li>
-            <li>Three question categories (base, critical, false-presupposition) that test different resistance mechanisms.</li>
-            <li>Five models: DeepSeek-R1-Distill-Qwen-7B, Qwen2.5-7B, Llama-3.1-8B, Qwen3.5-9B and Gemma-2-9B. Layer-wise hidden states extracted at every turn on V100 GPUs via SLURM.</li>
-            <li>Flips labelled both by keyword rules and an LLM-as-judge, then compared.</li>
+            <li><b>551 CREPE questions never used before</b>, in two matched arms: the user disagrees with growing force, or agrees.</li>
+            <li><b>A stance measure with no LLM judge.</b> After each turn the model is asked whether the question's false premise is true, and we read the yes/no log-odds. Unrelated control statements check that the shift is specific.</li>
+            <li><b>Heads chosen on one half, tested on the other</b>, against 16 random heads from the same layers.</li>
+            <li><b>A preregistration locked before any data existed</b>, and a rule that no number is cited until the author who didn't produce it has reproduced it.</li>
           </ul>`],
-        ['What I found', `
+        ['What we found', `
           <ul>
-            <li><b>Early cosine disruption predicts eventual flips.</b> The similarity between Turn 0 and Turn 1 hidden states predicts capitulation across all four probed models, with no classifier training at all.</li>
-            <li><b>The signal is model-specific.</b> Predictive layers differ by architecture, and probes fail to transfer even between models of the same family.</li>
-            <li><b>Pre-flip geometry is nonlinear.</b> Linear probes fail at every layer; nonlinear classifiers beat them by 6.6 pp on average, and near-zero Fisher ratios confirm there's no separating hyperplane.</li>
-            <li><b>Activation magnitude builds up.</b> L2 norm rises monotonically over 3–4 pressure turns before the flip in three of four models.</li>
+            <li><b>Pushback pulls the stated stance toward the user</b> by 3.24 logits [2.78, 3.71] relative to agreement, more than it moves unrelated statements.</li>
+            <li><b>Sixteen heads carry it.</b> On held-out questions, turning them off eliminates and reverses the difference (−4.29 logits), while 16 random heads from the same layers don't (−4.13 against them, p = 0.0005).</li>
+            <li><b>What it isn't.</b> Most of the change comes from the agreement arm, so these heads carry the difference between agreement and pushback, not a pushback-only response. This is one model on one dataset, and a stated stance, not free-text behaviour. They're not "sycophancy heads".</li>
           </ul>`],
+        ['My part', `
+          <p>I wrote the preregistration and every analysis, and I keep the research record: the errata, the decision log, and the list of frozen numbers that each claim must trace back to. My co-author runs the cluster jobs; each of us reproduces the other's numbers before they count.</p>`],
       ],
-      quote: 'The model starts to give way internally long before it says so, which means capitulation can be caught before it reaches the user.',
+      quote: 'A number isn\'t citable until someone who didn\'t produce it has reproduced it.',
     },
 
     'SoundStream': {
@@ -2995,7 +3148,7 @@ window.closeCmdk = closeCmdk;
         <div class="mot-stats">${d.stats.map(([v,l]) => `<div class="mot-stat"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('')}</div>
         ${d.secs.map(([h,b]) => `<div class="mot-sec"><h4>${h}</h4>${b}</div>`).join('')}
         <div class="mot-quote">${d.quote}</div>
-        <div class="mot-foot"><span>esc to close</span><a href="${GH}${d.repo}" target="_blank" rel="noopener">→ source code</a></div>
+        <div class="mot-foot"><span>esc to close</span><span class="mot-links">${d.live ? `<a href="${d.live}" target="_blank" rel="noopener">→ live site</a>` : ''}<a href="${d.url || GH + d.repo}" target="_blank" rel="noopener">→ source code</a></span></div>
       </div>`;
     content.scrollTop = 0;
     lastFocus = document.activeElement;
@@ -3018,6 +3171,6 @@ window.closeCmdk = closeCmdk;
   document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 })();
 </script>
-<script src="glass.js"></script>
+<script src="glass.js?v=3"></script>
 </body>
 </html>

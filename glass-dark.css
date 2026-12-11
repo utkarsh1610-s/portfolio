@@ -229,3 +229,27 @@ html[data-theme="dark"] .theme-switch .ts-dot { transform: rotate(180deg); }
 @media (max-width: 720px) {
   .theme-switch { right: 12px; bottom: 12px; width: 38px; height: 38px; }
 }
+
+/* ───────── SKILLS: one accent colour per group (dark) ───────── */
+html[data-theme="dark"] .sk-row[data-group="de"]    { --sc: 122,170,255; }
+html[data-theme="dark"] .sk-row[data-group="test"]  { --sc: 94,214,158; }
+html[data-theme="dark"] .sk-row[data-group="cloud"] { --sc: 245,184,96; }
+html[data-theme="dark"] .sk-row[data-group="db"]    { --sc: 84,214,202; }
+html[data-theme="dark"] .sk-row[data-group="ml"]    { --sc: 184,160,255; }
+html[data-theme="dark"] .sk-row[data-group="core"]  { --sc: 205,208,216; }
+html[data-theme="dark"] .sk-row[data-group] .sk-chip {
+  background: rgba(var(--sc), 0.13);
+  border-color: rgba(var(--sc), 0.42);
+  color: rgb(var(--sc));
+}
+html[data-theme="dark"] .sk-row[data-group] .sk-chip:hover {
+  background: rgba(var(--sc), 0.22);
+  border-color: rgb(var(--sc));
+  box-shadow: 0 0 18px rgba(var(--sc), 0.30);
+}
+html[data-theme="dark"] .sk-row[data-group] .sk-area { background: linear-gradient(90deg, rgba(var(--sc), 0.12), transparent 85%); }
+
+/* ───────── RESEARCH: stance widget (dark) ───────── */
+html[data-theme="dark"] .aw-diverge .aw-row.neg .bar .fill { background: linear-gradient(270deg, rgba(248,113,113,0.2), #f87171); }
+html[data-theme="dark"] .aw-diverge .aw-row.neg .val { color: #f87171; }
+html[data-theme="dark"] .aw-control .pressure-bar button.flip { background: rgba(248,113,113,0.12); border-color: #f87171; color: #f87171; }
